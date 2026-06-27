@@ -106,13 +106,13 @@ export async function markCheckOut(employeeId: string): Promise<{ error?: string
 
   const { data: record } = await supabase
     .from("attendance_records")
-    .select("id, check_in_at, status")
+    .select("id, check_in_at, check_out_at, status")
     .eq("employee_id", employeeId)
     .eq("date", today)
     .maybeSingle()
 
   if (!record) return { error: "Nhân viên chưa chấm vào hôm nay" }
-  if (record.check_out_at !== undefined && (record as { check_out_at?: string | null }).check_out_at) {
+  if (record.check_out_at) {
     return { error: "Nhân viên đã chấm ra rồi" }
   }
 
